@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="TaskFlow - Aplikasi To-Do List modern untuk mengatur tugas harian Anda dengan mudah dan efisien.">
-  <title>TaskFlow — Smart To-Do List</title>
+  <meta name="description" content="RunFlow - Aplikasi planner latihan lari untuk mengatur jadwal running dan track progress harianmu.">
+  <title>RunFlow — Running Planner</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
@@ -25,17 +25,19 @@
         <div class="logo">
           <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
             <rect width="32" height="32" rx="8" fill="url(#logo-grad)"/>
-            <path d="M9 16.5L13.5 21L23 11" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <!-- Running person icon -->
+            <path d="M19 7a2 2 0 1 0 0-4 2 2 0 0 0 0 4z" fill="white" transform="translate(-2, 5) scale(0.9)"/>
+            <path d="M13 22l4-4-2-2-4 4M17 18l2-6 4 1M11 26l3-4" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" transform="translate(-1, 2) scale(0.88)"/>
             <defs>
               <linearGradient id="logo-grad" x1="0" y1="0" x2="32" y2="32">
-                <stop stop-color="#6366f1"/>
-                <stop offset="1" stop-color="#a855f7"/>
+                <stop stop-color="#10b981"/>
+                <stop offset="1" stop-color="#06b6d4"/>
               </linearGradient>
             </defs>
           </svg>
         </div>
         <div class="header-text">
-          <h1>TaskFlow</h1>
+          <h1>RunFlow</h1>
           <p class="header-date" id="currentDate"></p>
         </div>
       </div>
@@ -54,8 +56,8 @@
     <!-- View Switcher -->
     <div class="view-switcher" id="viewSwitcher">
       <button class="view-tab active" data-view="tasks" id="viewTasks">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
-        <span>Tugas</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+        <span>Latihan</span>
       </button>
       <button class="view-tab" data-view="history" id="viewHistory">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><polyline points="12,6 12,12 16,14"/></svg>
@@ -71,7 +73,7 @@
     <div class="stats-grid">
       <div class="stat-card stat-total">
         <div class="stat-icon">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
         </div>
         <div class="stat-info">
           <span class="stat-number" id="statTotal">0</span>
@@ -84,7 +86,7 @@
         </div>
         <div class="stat-info">
           <span class="stat-number" id="statActive">0</span>
-          <span class="stat-label">Aktif</span>
+          <span class="stat-label">Belum</span>
         </div>
       </div>
       <div class="stat-card stat-done">
@@ -103,20 +105,20 @@
       <div class="form-row">
         <div class="input-wrapper">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-          <input type="text" id="taskInput" placeholder="Tambahkan tugas baru..." autocomplete="off" required>
+          <input type="text" id="taskInput" placeholder="Tambahkan latihan lari..." autocomplete="off" required>
         </div>
         <div class="form-actions">
-          <select id="taskPriority" class="priority-select" aria-label="Priority">
-            <option value="low">🟢 Rendah</option>
+          <select id="taskPriority" class="priority-select" aria-label="Intensitas">
+            <option value="low">🟢 Santai</option>
             <option value="medium" selected>🟡 Sedang</option>
-            <option value="high">🔴 Tinggi</option>
+            <option value="high">🔴 Intens</option>
           </select>
-          <select id="taskCategory" class="category-select" aria-label="Category">
-            <option value="personal">👤 Pribadi</option>
-            <option value="work">💼 Kerja</option>
-            <option value="study">📚 Belajar</option>
-            <option value="health">🏃 Kesehatan</option>
-            <option value="other">📌 Lainnya</option>
+          <select id="taskCategory" class="category-select" aria-label="Tipe Lari">
+            <option value="easy_run">🏃 Easy Run</option>
+            <option value="tempo">⚡ Tempo Run</option>
+            <option value="interval">🔥 Interval</option>
+            <option value="long_run">🛣️ Long Run</option>
+            <option value="recovery">💚 Recovery</option>
           </select>
           <button type="submit" class="btn-add" id="btnAddTask">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
@@ -134,7 +136,7 @@
           <span class="filter-count" id="countAll">0</span>
         </button>
         <button class="filter-tab" data-filter="active">
-          Aktif
+          Belum
           <span class="filter-count" id="countActive">0</span>
         </button>
         <button class="filter-tab" data-filter="completed">
@@ -145,7 +147,7 @@
       <div class="filter-actions">
         <div class="search-wrapper">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-          <input type="text" id="searchInput" placeholder="Cari tugas..." class="search-input">
+          <input type="text" id="searchInput" placeholder="Cari latihan..." class="search-input">
         </div>
         <button class="btn-clear" id="btnClearCompleted" title="Hapus yang selesai">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3,6 5,6 21,6"/><path d="M19,6v14a2,2,0,0,1-2,2H7a2,2,0,0,1-2-2V6M8,6V4a2,2,0,0,1,2-2h4a2,2,0,0,1,2,2V6"/></svg>
@@ -163,25 +165,25 @@
       <div class="empty-illustration">
         <svg width="120" height="120" viewBox="0 0 120 120" fill="none">
           <circle cx="60" cy="60" r="50" fill="url(#empty-grad)" opacity="0.1"/>
-          <path d="M40 55h40M40 65h30M40 75h20" stroke="url(#empty-grad)" stroke-width="3" stroke-linecap="round" opacity="0.4"/>
-          <rect x="30" y="35" width="60" height="55" rx="8" stroke="url(#empty-grad)" stroke-width="2" opacity="0.3"/>
-          <path d="M50 50l5 5 10-10" stroke="url(#empty-grad)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.6"/>
+          <!-- Running shoe silhouette -->
+          <path d="M35 72c0-3 2-6 5-7l12-5c3-1 6 0 8 2l5 5c2 2 5 3 8 2l12-3c3-1 6 1 7 4l2 6" stroke="url(#empty-grad)" stroke-width="2.5" stroke-linecap="round" opacity="0.5"/>
+          <path d="M40 60l5-8 8 3-3 8M60 50l4-6 6 4-4 6M75 55l3-5 5 3-3 5" stroke="url(#empty-grad)" stroke-width="2" stroke-linecap="round" opacity="0.3"/>
           <defs>
             <linearGradient id="empty-grad" x1="0" y1="0" x2="120" y2="120">
-              <stop stop-color="#6366f1"/>
-              <stop offset="1" stop-color="#a855f7"/>
+              <stop stop-color="#10b981"/>
+              <stop offset="1" stop-color="#06b6d4"/>
             </linearGradient>
           </defs>
         </svg>
       </div>
-      <h3>Belum ada tugas</h3>
-      <p>Tambahkan tugas pertamamu dan mulai produktif hari ini! 🚀</p>
+      <h3>Belum ada latihan</h3>
+      <p>Tambahkan jadwal lari dan mulai berlari hari ini! 🏃‍♂️</p>
     </div>
 
     <!-- Progress Bar -->
     <div class="progress-section" id="progressSection">
       <div class="progress-header">
-        <span class="progress-label">Progress Hari Ini</span>
+        <span class="progress-label">Progress Latihan Hari Ini</span>
         <span class="progress-percentage" id="progressPercentage">0%</span>
       </div>
       <div class="progress-bar">
@@ -199,14 +201,14 @@
         <div class="history-title-row">
           <h2 class="history-title">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><polyline points="12,6 12,12 16,14"/></svg>
-            Riwayat Tugas
+            Riwayat Latihan
           </h2>
           <button class="btn-clear-history" id="btnClearHistory" title="Hapus semua riwayat">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3,6 5,6 21,6"/><path d="M19,6v14a2,2,0,0,1-2,2H7a2,2,0,0,1-2-2V6M8,6V4a2,2,0,0,1,2-2h4a2,2,0,0,1,2,2V6"/></svg>
             <span>Hapus Semua</span>
           </button>
         </div>
-        <p class="history-subtitle">Lihat tugas yang sudah kamu selesaikan berdasarkan tanggal.</p>
+        <p class="history-subtitle">Lihat latihan lari yang sudah kamu selesaikan berdasarkan tanggal.</p>
       </div>
 
       <!-- History Stats -->
@@ -217,7 +219,7 @@
         </div>
         <div class="history-stat">
           <span class="history-stat-number" id="historyTotalDays">0</span>
-          <span class="history-stat-label">Hari Aktif</span>
+          <span class="history-stat-label">Hari Lari</span>
         </div>
         <div class="history-stat">
           <span class="history-stat-number" id="historyStreak">0</span>
@@ -241,18 +243,17 @@
           <svg width="100" height="100" viewBox="0 0 100 100" fill="none">
             <circle cx="50" cy="50" r="42" fill="url(#hist-grad)" opacity="0.08"/>
             <circle cx="50" cy="50" r="28" stroke="url(#hist-grad)" stroke-width="2" opacity="0.2"/>
-            <polyline points="45,45 50,50 65,35" stroke="url(#hist-grad)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.4"/>
-            <path d="M50 22v6M50 72v6M22 50h6M72 50h6" stroke="url(#hist-grad)" stroke-width="2" stroke-linecap="round" opacity="0.15"/>
+            <path d="M40 55l5-8 8 5-5 8M55 45l4-6 6 4-4 6" stroke="url(#hist-grad)" stroke-width="2" stroke-linecap="round" opacity="0.35"/>
             <defs>
               <linearGradient id="hist-grad" x1="0" y1="0" x2="100" y2="100">
-                <stop stop-color="#6366f1"/>
-                <stop offset="1" stop-color="#a855f7"/>
+                <stop stop-color="#10b981"/>
+                <stop offset="1" stop-color="#06b6d4"/>
               </linearGradient>
             </defs>
           </svg>
         </div>
         <h3>Belum ada riwayat</h3>
-        <p>Selesaikan tugas pertamamu dan riwayat akan muncul di sini! ✨</p>
+        <p>Selesaikan latihan pertamamu dan riwayat akan muncul di sini! 👟</p>
       </div>
 
     </div><!-- /historyView -->
@@ -263,7 +264,7 @@
   <div class="modal-overlay" id="editModal">
     <div class="modal">
       <div class="modal-header">
-        <h2>Edit Tugas</h2>
+        <h2>Edit Latihan</h2>
         <button class="modal-close" id="modalClose" aria-label="Close modal">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
         </button>
@@ -271,25 +272,25 @@
       <form id="editTaskForm">
         <div class="modal-body">
           <div class="form-group">
-            <label for="editTaskInput">Nama Tugas</label>
+            <label for="editTaskInput">Nama Latihan</label>
             <input type="text" id="editTaskInput" required>
           </div>
           <div class="form-group">
-            <label for="editTaskPriority">Prioritas</label>
+            <label for="editTaskPriority">Intensitas</label>
             <select id="editTaskPriority">
-              <option value="low">🟢 Rendah</option>
+              <option value="low">🟢 Santai</option>
               <option value="medium">🟡 Sedang</option>
-              <option value="high">🔴 Tinggi</option>
+              <option value="high">🔴 Intens</option>
             </select>
           </div>
           <div class="form-group">
-            <label for="editTaskCategory">Kategori</label>
+            <label for="editTaskCategory">Tipe Lari</label>
             <select id="editTaskCategory">
-              <option value="personal">👤 Pribadi</option>
-              <option value="work">💼 Kerja</option>
-              <option value="study">📚 Belajar</option>
-              <option value="health">🏃 Kesehatan</option>
-              <option value="other">📌 Lainnya</option>
+              <option value="easy_run">🏃 Easy Run</option>
+              <option value="tempo">⚡ Tempo Run</option>
+              <option value="interval">🔥 Interval</option>
+              <option value="long_run">🛣️ Long Run</option>
+              <option value="recovery">💚 Recovery</option>
             </select>
           </div>
         </div>

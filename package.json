@@ -1,7 +1,7 @@
 {
-  "name": "taskflow",
+  "name": "runflow",
   "version": "1.0.0",
-  "description": "TaskFlow - Smart To-Do List App",
+  "description": "RunFlow - Running Planner & Tracker App",
   "private": true,
   "scripts": {
     "dev": "npx serve .",

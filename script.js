@@ -1,5 +1,5 @@
 // ===========================
-// TaskFlow - Smart To-Do List
+// RunFlow - Running Planner
 // ===========================
 
 (function () {
@@ -61,11 +61,11 @@
 
   // ---- Category Labels ----
   const categoryLabels = {
-    personal: '👤 Pribadi',
-    work: '💼 Kerja',
-    study: '📚 Belajar',
-    health: '🏃 Kesehatan',
-    other: '📌 Lainnya'
+    easy_run: '🏃 Easy Run',
+    tempo: '⚡ Tempo Run',
+    interval: '🔥 Interval',
+    long_run: '🛣️ Long Run',
+    recovery: '💚 Recovery'
   };
 
   // ---- Initialize ----
@@ -119,7 +119,7 @@
 
   // ---- Theme ----
   function loadTheme() {
-    const theme = localStorage.getItem('taskflow-theme') || 'dark';
+    const theme = localStorage.getItem('runflow-theme') || 'dark';
     document.documentElement.setAttribute('data-theme', theme);
   }
 
@@ -127,13 +127,13 @@
     const current = document.documentElement.getAttribute('data-theme');
     const next = current === 'dark' ? 'light' : 'dark';
     document.documentElement.setAttribute('data-theme', next);
-    localStorage.setItem('taskflow-theme', next);
+    localStorage.setItem('runflow-theme', next);
   }
 
   // ---- Local Storage ----
   function loadTasks() {
     try {
-      const stored = localStorage.getItem('taskflow-tasks');
+      const stored = localStorage.getItem('runflow-tasks');
       tasks = stored ? JSON.parse(stored) : [];
     } catch {
       tasks = [];
@@ -141,12 +141,12 @@
   }
 
   function saveTasks() {
-    localStorage.setItem('taskflow-tasks', JSON.stringify(tasks));
+    localStorage.setItem('runflow-tasks', JSON.stringify(tasks));
   }
 
   function loadHistory() {
     try {
-      const stored = localStorage.getItem('taskflow-history');
+      const stored = localStorage.getItem('runflow-history');
       history = stored ? JSON.parse(stored) : [];
     } catch {
       history = [];
@@ -154,7 +154,7 @@
   }
 
   function saveHistory() {
-    localStorage.setItem('taskflow-history', JSON.stringify(history));
+    localStorage.setItem('runflow-history', JSON.stringify(history));
   }
 
   // ---- History Management ----
@@ -447,8 +447,8 @@
     if (filtered.length === 0) {
       emptyState.classList.add('visible');
       if (tasks.length === 0) {
-        emptyState.querySelector('h3').textContent = 'Belum ada tugas';
-        emptyState.querySelector('p').textContent = 'Tambahkan tugas pertamamu dan mulai produktif hari ini! 🚀';
+        emptyState.querySelector('h3').textContent = 'Belum ada latihan';
+        emptyState.querySelector('p').textContent = 'Tambahkan jadwal lari dan mulai berlari hari ini! 🏃‍♂️';
       } else {
         emptyState.querySelector('h3').textContent = 'Tidak ada hasil';
         emptyState.querySelector('p').textContent = 'Coba ubah filter atau kata pencarian.';
@@ -600,7 +600,7 @@
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
         <span>${formatDateLabel(dateKey)}</span>
       </div>
-      <span class="history-date-count">${items.length} tugas</span>
+      <span class="history-date-count">${items.length} latihan</span>
     `;
     group.appendChild(header);
 
